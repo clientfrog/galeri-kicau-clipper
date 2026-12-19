@@ -12,8 +12,8 @@ app.config["MAX_CONTENT_LENGTH"] = 500 * 1024 * 1024
 ALLOWED = {".mp4", ".mov", ".mkv", ".webm"}
 
 def valid_youtube(url):
-    return bool(re.match(r"^https?://(www\\.)?(youtube\\.com/watch\\?v=|youtu\\.be/)[\\w-]{6,}", url.strip()))
-
+    pattern = r"^https?://(www\.)?(youtube\.com/watch\?v=|youtu\.be/)[\w-]{6,}"
+    return bool(re.match(pattern, url.strip()))
 @app.get("/")
 def index():
     return render_template("index.html")
